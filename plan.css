@@ -1,17 +1,38 @@
-
+/* ========================= */
 /* MAIN CONTAINER */
+/* ========================= */
 .plan-container {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 40px;
 
     padding: 60px 20px;
     background: #f8f8f8;
 }
 
-/* RIGHT SECTION (FORM + TABLE) */
-.plan-right {
+/* ========================= */
+/* LEFT IMAGE */
+/* ========================= */
+.plan-left {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.plan-left img {
     width: 100%;
+    max-width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ========================= */
+/* RIGHT CONTENT */
+/* ========================= */
+.plan-right {
+    flex: 1;
     max-width: 600px;
 
     background: white;
@@ -25,41 +46,114 @@
 /* HEADING */
 .plan-right h2 {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     color: #333;
 }
 
-/* FORM */
-.ai-form {
+/* PRICE */
+.price {
+    text-align: center;
+    color: #2e7d32;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ========================= */
+/* MEAL TYPE (RADIO) */
+/* ========================= */
+.meal-type {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* HIDE RADIO */
+.meal-type input[type="radio"] {
+    display: none;
+}
+
+/* RADIO LABEL BUTTON STYLE */
+.meal-type label {
+    margin: 0 10px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #2e7d32;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* ACTIVE SELECT */
+#veg:checked + label,
+#nonveg:checked + label,
+#egg:checked + label {
+    background: #2e7d32;
+    color: white;
+}
+
+/* ========================= */
+/* MEAL OPTIONS */
+/* ========================= */
+.meal-options {
+    margin-top: 15px;
+}
+
+/* HIDE ALL */
+.meal-list {
+    display: none;
+}
+
+/* SHOW BASED ON RADIO */
+#veg:checked ~ .meal-options .veg {
+    display: block;
+}
+
+#nonveg:checked ~ .meal-options .nonveg {
+    display: block;
+}
+
+#egg:checked ~ .meal-options .egg {
+    display: block;
+}
+
+/* ========================= */
+/* CHECKBOX ITEMS */
+/* ========================= */
+.meal-item {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    margin: 10px 0;
+    padding: 12px;
+
+    border: 1px solid #eee;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-/* LABELS */
-.ai-form label {
-    margin-top: 10px;
-    margin-bottom: 5px;
-    color: #444;
-    font-weight: 500;
+/* HOVER EFFECT */
+.meal-item:hover {
+    background: #f5f5f5;
 }
 
-.nav-links a.active {
-    color: #2e7d32;   /* your green */
-    
+/* CHECKBOX SIZE */
+.meal-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #2e7d32;
 }
 
-/* INPUTS */
-.ai-form input,
-.ai-form select {
-    padding: 10px;
-    border-radius: 6px;
-    border: 1px solid #ddd;
-    margin-bottom: 10px;
+/* TEXT */
+.meal-item span {
     font-size: 14px;
+    color: #333;
 }
 
+/* ========================= */
 /* BUTTON */
-.cart-btn {
+/* ========================= */
+.btn {
     display: block;
     text-align: center;
 
@@ -75,39 +169,55 @@
     transition: 0.3s ease;
 }
 
-/* HOVER */
-.cart-btn:hover {
+.btn:hover {
     background: #256628;
     transform: translateY(-2px);
 }
 
 /* ========================= */
-/* TABLE (AI RESULT PAGE) */
+/* AI FORM (PLAN 4) */
 /* ========================= */
+.ai-form {
+    display: flex;
+    flex-direction: column;
+}
 
+.ai-form label {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #444;
+    font-weight: 500;
+}
+
+.ai-form input,
+.ai-form select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+/* ========================= */
+/* TABLE (AI RESULT) */
+/* ========================= */
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
 }
 
-/* HEAD */
 th {
     background: #2e7d32;
     color: white;
     padding: 10px;
-    font-size: 14px;
 }
 
-/* CELLS */
 td {
     padding: 10px;
     text-align: center;
     border-bottom: 1px solid #eee;
-    font-size: 14px;
 }
 
-/* STRIPES */
 tr:nth-child(even) {
     background: #f9f9f9;
 }
@@ -115,11 +225,15 @@ tr:nth-child(even) {
 /* ========================= */
 /* MOBILE RESPONSIVE */
 /* ========================= */
-
 @media (max-width: 768px) {
 
     .plan-container {
-        padding: 30px 15px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .plan-left img {
+        max-width: 250px;
     }
 
     .plan-right {
@@ -130,6 +244,11 @@ tr:nth-child(even) {
         font-size: 22px;
     }
 
+    .meal-type label {
+        display: inline-block;
+        margin: 5px;
+    }
+
     table {
         font-size: 12px;
     }
@@ -138,10 +257,7 @@ tr:nth-child(even) {
         padding: 8px;
     }
 
-    .cart-btn {
+    .btn {
         width: 100%;
     }
 }
-
-
-
